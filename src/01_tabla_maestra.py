@@ -9,8 +9,8 @@ Desarrollo Social advierte que "no recomienda realizar estimaciones a nivel
 provincial y comunal", pero entrega el factor de expansion comunal (expc)
 para quien quiera hacerlo bajo su responsabilidad.
 
-Nuestra postura: usamos expc, pero calculamos el tamano muestral efectivo de
-cada comuna y marcamos como NO CONFIABLES las que no alcanzan un minimo.
+La postura adoptada: se usa expc, pero se calcula el tamano muestral efectivo de
+cada comuna y se marcan como NO CONFIABLES las que no alcanzan un minimo.
 Asi el indice es transparente sobre donde puede sostenerse y donde no.
 
 Uso:  python src/01_tabla_maestra.py
@@ -26,7 +26,7 @@ from utils import PROC, RAW, cargar_cut, mediana_ponderada, ponderado, resolver
 #
 # OJO: cuenta la muestra COMPLETA, no la femenina, que es la que realmente
 # sostiene el indice. Hay comunas que pasan este filtro con 108 encuestados y
-# solo 32 mujeres de 15 a 64. No las excluimos -subir el umbral a 100 mujeres
+# solo 32 mujeres de 15 a 64. No se excluyen -subir el umbral a 100 mujeres
 # dejaria fuera casi la mitad del pais- pero su error estandar es grande y
 # 05_incertidumbre.py las marca como poco precisas. main() imprime cuantas son.
 MIN_MUESTRA = 100
@@ -36,7 +36,7 @@ def cargar_casen() -> pd.DataFrame:
     """Carga la base principal quedandose solo con las variables necesarias.
 
     Leer las ~700 variables completas requeriria varios GB de RAM, asi que
-    primero listamos el encabezado y despues pedimos solo lo que usamos.
+    primero se lista el encabezado y despues se piden solo lo que se usa.
     """
     ruta = RAW / "casen_2024.dta"
     print(f"Leyendo encabezado de {ruta.name} ...")
@@ -84,7 +84,7 @@ def cargar_casen() -> pd.DataFrame:
     print("Cargando datos (esto toma un momento) ...")
     df = pd.read_stata(ruta, columns=usar, convert_categoricals=False)
 
-    # Renombramos a nombres estables para que el resto del script no dependa
+    # Se renombra a nombres estables para que el resto del script no dependa
     # de como se llamaron las variables este ano.
     inverso = {v: k for k, v in campos.items() if v is not None}
     df = df.rename(columns=inverso)
@@ -165,7 +165,7 @@ def efecto_diseno(df: pd.DataFrame) -> dict:
         msb, msw = ssb / (k - 1), ssw / (N - k)
 
         # Tamano de conglomerado corregido: la formula de ICC supone grupos
-        # iguales y los nuestros no lo son.
+        # iguales y los los no lo son.
         m0 = (N - (n_i ** 2).sum() / N) / (k - 1)
         denom = msb + (m0 - 1) * msw
         # El ICC se trunca en 0: un valor negativo significa "sin agrupamiento
@@ -244,7 +244,7 @@ def calcular_indicadores(df: pd.DataFrame) -> pd.DataFrame:
         ing_m = mediana_ponderada(m_ocup["y_trabajo"], m_ocup["expc"])
         ing_h = mediana_ponderada(h_ocup["y_trabajo"], h_ocup["expc"])
 
-        # Jefatura femenina se mide sobre hogares, no personas: nos quedamos
+        # Jefatura femenina se mide sobre hogares, no personas: se conserva
         # con un registro por folio (el del jefe de hogar).
         jefes = g[g["es_jefe"]]
 
@@ -304,7 +304,7 @@ def calcular_indicadores(df: pd.DataFrame) -> pd.DataFrame:
             # Condiciones estructurales de la comuna, medidas sobre los
             # hombres. Se usan en 04_comparador.py para definir comunas pares:
             # describen la fuerza economica local sin contener informacion
-            # sobre el resultado de las mujeres, que es lo que comparamos.
+            # sobre el resultado de las mujeres, que es lo que se comparan.
             "ocupacion_masc": ponderado(
                 h_activa["ocupado"].astype(float), h_activa["expc"]),
             "participacion_masc": ponderado(

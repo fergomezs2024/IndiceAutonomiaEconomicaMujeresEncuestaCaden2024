@@ -9,7 +9,7 @@ Una comuna con 135 encuestados y otra con 2.933 aparecen en la misma tabla,
 una en el puesto 314 y otra en el 126, como si ambas cifras tuvieran la misma
 solidez. No la tienen.
 
-Este script calcula, para cada comuna, cuanto se movería su IAEM si volvieramos
+Este script calcula, para cada comuna, cuanto se movería su IAEM si se volviera
 a levantar la encuesta. La respuesta cambia como hay que leer todo lo demas.
 Las cifras exactas las imprime main(); el orden de magnitud es este:
 
@@ -188,7 +188,7 @@ def asignar_tramos(d: pd.DataFrame) -> pd.DataFrame:
       medio  el intervalo cruza la mediana -> NO se distingue de ella
 
     Cada etiqueta es una afirmacion que se sostiene. "medio" no significa
-    "autonomia intermedia": significa que no tenemos precision para ubicarla, y
+    "autonomia intermedia": significa que no se tiene precision para ubicarla, y
     es la categoria mas numerosa.
     """
     mediana = d["IAEM"].median()

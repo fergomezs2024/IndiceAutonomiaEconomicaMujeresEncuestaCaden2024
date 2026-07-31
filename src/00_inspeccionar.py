@@ -1,7 +1,7 @@
 """
 Inspecciona las bases crudas de CASEN 2024 para descubrir su estructura real
 antes de construir nada. Paso obligatorio: el libro de codigos dice que
-variables existen, pero solo mirando el archivo sabemos como vienen.
+variables existen, pero solo mirando el archivo se sabe como vienen.
 
 Uso:  python src/00_inspeccionar.py
 """
@@ -44,7 +44,7 @@ def inspeccionar_codebook():
 
 
 def inspeccionar_base_principal():
-    """La base completa es pesada: leemos solo el encabezado para listar
+    """La base completa es pesada: se lee solo el encabezado para listar
     variables sin cargar los ~200 mil registros en memoria."""
     ruta = RAW / "casen_2024.dta"
     print("\n" + "=" * 80)

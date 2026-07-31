@@ -17,8 +17,8 @@ def resolver(df: pd.DataFrame, candidatas, obligatoria: bool = True):
     """Devuelve el primer nombre de columna presente en el DataFrame.
 
     Los nombres de variables de CASEN cambian entre versiones (ytrabajocor,
-    ytrabajocorh, yautcor...). En vez de hardcodear, probamos alternativas y
-    dejamos registro de cual se uso.
+    ytrabajocorh, yautcor...). En vez de hardcodear, se probó alternativas y
+    se deja registro de cual se uso.
     """
     for c in candidatas:
         if c in df.columns:
@@ -35,13 +35,13 @@ def cargar_cut() -> pd.DataFrame:
     """Tabla Codigo Unico Territorial desde el Anexo 1 del libro de codigos.
 
     El Anexo trae las 346 comunas del pais con sus nombres de region y
-    provincia. Es nuestra tabla de referencia geografica.
+    provincia. Es la tabla de referencia geografica.
     """
     ruta = RAW / "Libro_de_codigos_Casen_2024_prov_comuna.xlsx"
     crudo = pd.read_excel(ruta, sheet_name="Anexo1", header=None)
 
     # La cabecera real esta en la fila con "Código Región"; los datos empiezan
-    # justo despues. Buscamos esa fila en vez de asumir su posicion.
+    # justo despues. Se busca esa fila en vez de asumir su posicion.
     fila_cab = crudo.index[
         crudo.apply(lambda f: f.astype(str).str.contains("Código Región").any(), axis=1)
     ][0]

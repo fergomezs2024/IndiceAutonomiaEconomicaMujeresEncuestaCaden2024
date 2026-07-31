@@ -57,8 +57,8 @@ comuna sigue siendo el mismo de antes. La fiabilidad cae, y bastante.
 
 Esa fiabilidad es ademas OPTIMISTA. Se calcula usando el error del IAEM, pero
 los controles tambien se estiman con error, y ese error entra al residuo. La
-cifra real es menor que la que se reporta; no la corregimos porque estimarla
-bien exigiria replicas del diseno muestral que no tenemos.
+cifra real es menor que la que se reporta; no se corrige porque estimarla
+bien exigiria replicas del diseno muestral que no se tiene.
 
 Lo mismo vale para los conteos de comunas "significativas" y "robustas": su
 intervalo hereda el error del indice crudo sin sumarle el de estimar los seis
@@ -70,7 +70,7 @@ residuo conserva algo de desarrollo comunal. Menos que el indice crudo, pero
 no cero.
 
 Ese es el intercambio: el indice crudo mide con precision algo que no es del
-todo lo que queremos; el ajustado mide con menos precision algo mas cercano.
+todo lo que se quiere; el ajustado mide con menos precision algo mas cercano.
 
 Uso:  python src/07_indice_ajustado.py
 """
@@ -177,7 +177,7 @@ def verificar_ortogonalidad(d: pd.DataFrame):
 
 # Las cuatro variables estructurales que el comparador (04) ya usa para definir
 # comunas pares. Importan porque acotan que tan independiente es la
-# coincidencia entre ambos metodos: cuatro de nuestras seis son las suyas.
+# coincidencia entre ambos metodos: cuatro de las seis son las suyas.
 COMPARTIDAS_CON_COMPARADOR = ["escolaridad_masc", "ingreso_mediano_masc",
                               "ocupacion_masc", "log_poblacion"]
 

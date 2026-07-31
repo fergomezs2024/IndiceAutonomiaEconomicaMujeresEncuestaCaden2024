@@ -87,7 +87,7 @@ def construir_contexto_masculino(df: pd.DataFrame) -> pd.DataFrame:
     """Agregados comunales del mercado laboral masculino.
 
     Exogenos respecto del target: describen a los hombres de la comuna, no a
-    las mujeres cuya participacion queremos predecir.
+    las mujeres cuya participacion se quiere predecir.
     """
     h = df[(df["sexo"] == 1) & df["edad"].between(15, 64)]
     filas = []

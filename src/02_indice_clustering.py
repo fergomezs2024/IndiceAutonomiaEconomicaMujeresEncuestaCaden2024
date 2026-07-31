@@ -146,7 +146,7 @@ def elegir_k(X: np.ndarray, maximo: int = 8) -> int:
 
     # k=2 casi siempre gana en silueta pero solo separa "alto/bajo", que es
     # lo que el indice ya dice. Para que las tipologias aporten informacion
-    # nueva exigimos al menos 3 grupos y tomamos el mejor de ese rango.
+    # nueva se exigió al menos 3 grupos y se tomó el mejor de ese rango.
     candidatos = {k: v for k, v in puntajes.items() if k >= 3}
     elegido = max(candidatos, key=candidatos.get)
     print(f"  -> k usado para tipologias: {elegido} "
@@ -167,7 +167,7 @@ def elegir_k(X: np.ndarray, maximo: int = 8) -> int:
 def agrupar(d: pd.DataFrame, k: int) -> pd.DataFrame:
     """Agrupa usando las 3 dimensiones MAS el eje de paridad.
 
-    Aqui si incluimos la paridad: para el clustering no necesitamos que las
+    Aqui si se incluye la paridad: para el clustering no se necesita que las
     variables apunten en la misma direccion, solo que describan a la comuna.
     """
     variables = list(DIMENSIONES) + [EJE_PARIDAD]
@@ -225,7 +225,7 @@ def graficar(d: pd.DataFrame, r_paradoja: float):
         ax.text(x, y, texto, fontsize=8.5, style="italic", color="#4a5568",
                 va="top" if y > mediana_y else "bottom")
 
-    # Anotamos las comunas extremas del indice
+    # Se anota las comunas extremas del indice
     for _, fila in pd.concat([d.nlargest(4, "IAEM"), d.nsmallest(4, "IAEM")]).iterrows():
         ax.annotate(fila["nombre_comuna"], (fila["IAEM"], fila[EJE_PARIDAD]),
                     fontsize=7.5, xytext=(4, 4), textcoords="offset points")

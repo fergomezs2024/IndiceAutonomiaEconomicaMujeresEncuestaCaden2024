@@ -132,7 +132,7 @@ def siluetas(d: pd.DataFrame) -> list:
 def recopilar() -> dict:
     inc = pd.read_csv(OUT / "iaem_con_incertidumbre.csv")
     ajus = pd.read_csv(OUT / "iaem_ajustado.csv")
-    # Diagnostico del ajuste: lo calcula 07_indice_ajustado.py y lo leemos tal
+    # Diagnostico del ajuste: lo calcula 07_indice_ajustado.py y lo se lee tal
     # cual, para que las cifras del panel y las de la consola no se separen.
     diag_ajuste = json.loads(
         (OUT / "diagnostico_ajuste.json").read_text(encoding="utf-8"))
@@ -158,7 +158,7 @@ def recopilar() -> dict:
               "pares", "iaem_p75_pares"]],
         on="cod_comuna", how="left")
 
-    # Ordenamos por IAEM para que el buscador y los graficos compartan indice.
+    # Se ordena por IAEM para que el buscador y los graficos compartan indice.
     d = d.sort_values("IAEM", ascending=False).reset_index(drop=True)
 
     comunas = [{

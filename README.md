@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue) ![Comunas](https://img.shields.io/badge/comunas-314-2f855a) ![Personas](https://img.shields.io/badge/personas-218.367-2b6cb0) ![Tests](https://img.shields.io/badge/tests-43%20passing-brightgreen)
 
-Construimos un **índice comunal de autonomía económica femenina** para 314 comunas de Chile, lo validamos, lo pusimos a prueba y descubrimos que medía en buena parte **otra cosa**: el nivel de desarrollo del territorio. Este repositorio documenta ese recorrido —no solo el ranking— con el código completo, reproducible y testeado.
+Se construyó un **índice comunal de autonomía económica femenina** para 314 comunas de Chile, se validó, se puso a prueba y se descubrió que medía en buena parte **otra cosa**: el nivel de desarrollo del territorio. Este repositorio documenta ese recorrido —no solo el ranking— con el código completo, reproducible y testeado.
 
 <p align="center">
   <img src="output/figuras/00_paradoja_cuadrantes.png" width="720" alt="La paradoja de la paridad">
@@ -17,7 +17,7 @@ Construimos un **índice comunal de autonomía económica femenina** para 314 co
 - **Qué es:** un índice de 0 a 100 (IAEM) que resume la autonomía económica de las mujeres de cada comuna, a partir de CASEN 2024.
 - **Hallazgo 1 — Paradoja de la paridad:** donde hombres y mujeres ganan parecido *no* es donde hay más autonomía, sino donde ambos ganan poco. *Igualdad en la precariedad.*
 - **Hallazgo 2 — Composición, no contexto:** de lo que predice si una mujer trabaja, el **96%** es quién es ella (edad, educación) y solo el **4%** el territorio.
-- **Hallazgo 3 — Qué mide de verdad:** ~**⅔** de lo que ordena el índice es el desarrollo de la comuna, no la autonomía femenina. Por eso construimos una versión **ajustada** que lo corrige.
+- **Hallazgo 3 — Qué mide de verdad:** ~**⅔** de lo que ordena el índice es el desarrollo de la comuna, no la autonomía femenina. Por eso se construyó una versión **ajustada** que lo corrige.
 - **Lo honesto:** el índice **separa los extremos, no ordena el medio**. Es una estimación indicativa, no oficial.
 
 > 📄 Informe completo y detallado: **[INFORME.md](INFORME.md)** · Panel interactivo: `output/dashboard.html` · Documentación técnica: `revision/documentacion.html`
@@ -39,7 +39,7 @@ Construimos un **índice comunal de autonomía económica femenina** para 314 co
 
 ## 1. El problema y los datos
 
-CASEN 2024 entrevistó a **218.367 personas**, no a los 18,5 millones de chilenos. El Ministerio advierte que **no es representativa a nivel comunal**, pero entrega el factor de expansión comunal (`expc`) para quien lo necesite. Nuestra postura: lo usamos, medimos el tamaño muestral real de cada comuna y reportamos su incertidumbre.
+CASEN 2024 entrevistó a **218.367 personas**, no a los 18,5 millones de chilenos. El Ministerio advierte que **no es representativa a nivel comunal**, pero entrega el factor de expansión comunal (`expc`) para quien lo necesite. La postura adoptada: se usa, se mide el tamaño muestral real de cada comuna y se reporta su incertidumbre.
 
 El **IAEM** es el **promedio simple** de tres dimensiones, cada una normalizada a escala 0–100:
 
@@ -53,7 +53,7 @@ Como cada persona **representa a muchas otras**, todos los indicadores van ponde
 
 $$\bar{x}_w = \frac{\sum_i x_i \, w_i}{\sum_i w_i}$$
 
-Para los **ingresos** usamos **mediana ponderada**, no media: los ingresos son asimétricos y unos pocos sueldos altos distorsionarían la comparación entre comunas.
+Para los **ingresos** se usa **mediana ponderada**, no media: los ingresos son asimétricos y unos pocos sueldos altos distorsionarían la comparación entre comunas.
 
 ---
 

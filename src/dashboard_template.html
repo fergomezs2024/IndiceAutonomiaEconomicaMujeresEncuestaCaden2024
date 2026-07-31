@@ -250,7 +250,7 @@ nav.top .spacer { flex: 1 1 auto; }
     único que su intervalo permite afirmar —bajo la mediana nacional, sobre ella, o
     indistinguible de ella— y la categoría más grande, con
     <b><span id="a-medio"></span> de <span id="a-tot"></span> comunas</b>, es
-    justamente la que dice que no lo sabemos.
+    justamente la que dice que no se sabe.
   </div>
 
   <div class="kpis" id="kpis"></div>
@@ -310,7 +310,7 @@ nav.top .spacer { flex: 1 1 auto; }
   <div class="sec-head">
     <h2>¿Qué mide realmente el índice?</h2>
     <p class="lead">Hay una pregunta incómoda que conviene hacerse antes de que la haga
-      otro: si regresamos el IAEM contra variables que <strong>no miden a ninguna mujer</strong>
+      otro: si se regresa el IAEM contra variables que <strong>no miden a ninguna mujer</strong>
       —tasa de pobreza, ruralidad, escolaridad e ingreso de los hombres, ocupación masculina
       y tamaño poblacional— ¿cuánto del índice queda explicado?</p>
   </div>
@@ -399,7 +399,7 @@ nav.top .spacer { flex: 1 1 auto; }
         índice ajustado entre comunas es ruido de muestreo, no diferencia real. El valor
         ajustado de <em>una</em> comuna, por sí solo, dice poco. Y es un techo, porque se
         calcula con el error del IAEM sin sumarle el de estimar los seis coeficientes.
-        No lo corregimos porque hacerlo bien exigiría réplicas del diseño muestral que CASEN
+        No se corrige porque hacerlo bien exigiría réplicas del diseño muestral que CASEN
         no publica. Por lo mismo, «ortogonal a la pobreza» significa ortogonal a la pobreza
         <em>medida</em>: la regresión sub-corrige y el ajustado conserva algo de desarrollo
         comunal.
@@ -408,7 +408,7 @@ nav.top .spacer { flex: 1 1 auto; }
         sobre la paradoja de la paridad, que se replica con las tres formas funcionales.
         <br><br>
         <b>Además, la identidad de cada comuna depende de la forma funcional elegida.</b>
-        Probamos regresión lineal, cuadrática y bosque aleatorio con predicciones fuera de
+        Se probó regresión lineal, cuadrática y bosque aleatorio con predicciones fuera de
         muestra: coinciden en el mismo cuartil para el <span id="cuart-exacto"></span> de las
         comunas y quedan a un cuartil de distancia en el <span id="cuart-cercano"></span>,
         pero el top-15 individual coincide en solo <span id="coinc-top"></span> de 15.
@@ -500,7 +500,7 @@ nav.top .spacer { flex: 1 1 auto; }
       <div><b>Y no sobrevive al ajuste por desarrollo comunal.</b> Sobre el índice ajustado
       de la sección anterior, la correlación pasa a <span id="r-parad-aj"></span>
       (p = <span id="p-parad-aj"></span>): cambia de signo y deja de ser significativa. Lo
-      verificamos con tres formas funcionales —lineal, cuadrática y bosque aleatorio— y muere
+      se verifica con tres formas funcionales —lineal, cuadrática y bosque aleatorio— y muere
       con las tres, así que esa conclusión sí es robusta.
       <br><br>
       La lectura correcta: <b>la paradoja de la paridad es en buena medida una paradoja de la
@@ -518,7 +518,7 @@ nav.top .spacer { flex: 1 1 auto; }
   <div class="sec-head">
     <h2>Composición o contexto: ¿quién es ella, o dónde vive?</h2>
     <p class="lead">El índice es descriptivo. Para separar el efecto del lugar del efecto de
-      las personas entrenamos un modelo sobre 75.331 mujeres de 15 a 64 años, prediciendo si
+      las personas se entrenó un modelo sobre 75.331 mujeres de 15 a 64 años, prediciendo si
       participan de la fuerza de trabajo. El territorio se describe <em>solo</em> con el
       mercado laboral masculino de la comuna: usar el IAEM sería meter el promedio del
       resultado como variable explicativa.</p>
@@ -538,7 +538,7 @@ nav.top .spacer { flex: 1 1 auto; }
     <div class="card">
       <h3>Los tres modelos</h3>
       <p class="card-note">Área bajo la curva ROC. M3 incluye el IAEM a propósito, para medir
-        cuánto habría inflado la métrica la fuga que evitamos.</p>
+        cuánto habría inflado la métrica la fuga que se evita.</p>
       <div class="table-scroll"><table id="t-modelos"></table></div>
       <div class="warnbox" style="margin-top:18px">
         <span class="ic" aria-hidden="true">✓</span>
@@ -643,7 +643,7 @@ nav.top .spacer { flex: 1 1 auto; }
       <ul class="notas">
         <li><b>CASEN 2024 no es representativa a nivel comunal.</b> El Ministerio de Desarrollo
           Social lo dice explícitamente. Entrega el factor de expansión comunal
-          (<code>expc</code>) para quien lo necesite, y eso usamos, descartando las comunas con
+          (<code>expc</code>) para quien lo necesite, y eso se usa, descartando las comunas con
           menos de 100 encuestados (21 de 335).</li>
         <li><b>Los factores de expansión están desactualizados.</b> La población expandida suma
           20.095.516 personas y el Censo 2024 contó 18.480.432: están calibrados con
@@ -668,7 +668,7 @@ nav.top .spacer { flex: 1 1 auto; }
           comunas con menos de 100 encuestados, pero el índice se calcula solo sobre mujeres.
           La comuna con menos tiene <span id="lim-nmin"></span> mujeres de 15 a 64, y
           <span id="lim-n100"></span> de las <span id="lim-ntot"></span> analizadas tienen menos
-          de 100. No las excluimos —subir el umbral dejaría fuera casi la mitad del país— pero
+          de 100. No se excluyen —subir el umbral dejaría fuera casi la mitad del país— pero
           son las de intervalo más ancho y aparecen marcadas como poco precisas.</li>
         <li><b>La razón de ingreso es la variable más frágil</b>, y es la protagonista de la
           paradoja. Es un cociente de dos medianas calculadas sobre los ocupados de cada sexo;
@@ -1292,7 +1292,7 @@ function chartRobustez() {
 /* ===================== 3. importancia ===================== */
 const TERRITORIAL = ["esc_masc_com", "ocupacion_masc_com", "ing_mediano_masc_com"];
 /* Los scripts del pipeline escriben sus etiquetas en ASCII para que la consola
-   de Windows no falle al imprimirlas; acá sí queremos los acentos. */
+   de Windows no falle al imprimirlas; acá sí se quiere los acentos. */
 const ACENTOS = {
   "Escolaridad femenina (anos)": "Escolaridad femenina (años)",
   "Participacion laboral femenina": "Participación laboral femenina",

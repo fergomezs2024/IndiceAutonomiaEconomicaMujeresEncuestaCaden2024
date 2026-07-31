@@ -6,10 +6,10 @@ Cómo levantarlo, cómo probarlo y qué está haciendo exactamente en cada paso.
 
 # Parte 1 — Qué es esto, en un párrafo
 
-Tomamos **CASEN 2024** (la encuesta socioeconómica oficial de Chile, publicada en enero de
-2026), la procesamos para construir un **índice de autonomía económica femenina por
-comuna**, entrenamos un **modelo predictivo** para saber si pesa más quién es cada mujer o
-dónde vive, y construimos un **comparador** que le dice a cada municipio con qué comunas
+Se tomó **CASEN 2024** (la encuesta socioeconómica oficial de Chile, publicada en enero de
+2026), se procesó para construir un **índice de autonomía económica femenina por
+comuna**, se entrenó un **modelo predictivo** para saber si pesa más quién es cada mujer o
+dónde vive, y se construyó un **comparador** que le dice a cada municipio con qué comunas
 comparables debería medirse y en qué está fallando.
 
 El proyecto responde tres preguntas encadenadas:
@@ -396,8 +396,8 @@ Es una limitación que afecta a cualquier análisis que use esta base y que conv
 **"CASEN no es representativa a nivel comunal. ¿Cómo justifican el índice?"**
 Correcto, y está documentado en el código y en el README. El Ministerio advierte que no
 recomienda estimaciones comunales, pero entrega el factor `expc` para quien lo necesite.
-Nuestra respuesta: lo usamos, medimos el tamaño muestral real de cada comuna, descartamos
-las 21 con menos de 100 encuestados y publicamos el `n_muestra` de cada una para que
+La respuesta: se usa, se mide el tamaño muestral real de cada comuna, se descartan
+las 21 con menos de 100 encuestados y se publica el `n_muestra` de cada una para que
 cualquiera juzgue la solidez. Es una estimación indicativa, no oficial, y así se declara.
 
 **"¿Por qué promedio simple y no los pesos del PCA?"**

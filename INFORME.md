@@ -3,13 +3,13 @@
 Proyecto de análisis de datos públicos nacionales con **CASEN 2024**, la encuesta
 socioeconómica más reciente de Chile (base de datos publicada en **enero de 2026**).
 
-Construimos un índice comunal de autonomía económica femenina para las 314 comunas
-con muestra suficiente, lo validamos con PCA y agrupamos las comunas en tipologías
+Se construyó un índice comunal de autonomía económica femenina para las 314 comunas
+con muestra suficiente, se validó con PCA y se agrupan las comunas en tipologías
 con K-means. Cada estimación se publica **con su intervalo de confianza**, porque el
 tamaño de las muestras comunales no permite leer el resultado como un ranking exacto.
 
-Después descubrimos que el índice medía en buena parte otra cosa —el nivel de desarrollo
-de la comuna— y construimos la versión que lo corrige. **Ese recorrido, y no el ranking,
+Después se descubrió que el índice medía en buena parte otra cosa —el nivel de desarrollo
+de la comuna— y se construyó la versión que lo corrige. **Ese recorrido, y no el ranking,
 es el resultado del trabajo.**
 
 ```bash
@@ -22,9 +22,9 @@ comunas.
 
 ---
 
-## El hallazgo que tuvimos que revisar: la paradoja de la paridad
+## El hallazgo que se tuvo que revisar: la paradoja de la paridad
 
-Empezamos asumiendo que la **razón de ingreso mujer/hombre** era una dimensión más de
+Se empezó asumiendo que la **razón de ingreso mujer/hombre** era una dimensión más de
 la autonomía económica: a más paridad salarial, más autonomía. **El PCA la rechazó.**
 
 Mientras las otras tres dimensiones cargaban entre +0,54 y +0,58 en el primer
@@ -53,7 +53,7 @@ estadísticamente significativa. Spearman ρ = −0,180 (p = 0,0014).
 ### Hasta dónde aguanta este hallazgo
 
 La correlación global es significativa pero **explica solo el 2,5% de la varianza**, así
-que la sometimos a cortes que la pusieran a prueba. Si el efecto fuera una regularidad
+que se sometió a cortes que la pusieran a prueba. Si el efecto fuera una regularidad
 general, debería aparecer también *dentro* de cada región, no solo al comparar el país
 entero:
 
@@ -73,7 +73,7 @@ trabajo.
 
 **Y no sobrevive al ajuste por desarrollo comunal.** Sobre el IAEM ajustado (ver la
 sección siguiente) la correlación pasa a **+0,092 (p = 0,10)**: cambia de signo y deja de
-ser significativa, con las tres formas funcionales que probamos.
+ser significativa, con las tres formas funcionales que se probó.
 
 La lectura correcta: **la paradoja de la paridad es en buena medida una paradoja de la
 ruralidad.** Las comunas rurales pobres tienen a la vez baja autonomía femenina y salarios
@@ -95,7 +95,7 @@ La razón de ingreso es un cociente de dos medianas ponderadas calculadas sobre 
 **ocupados de cada sexo**: en las comunas chicas son unas pocas decenas de casos por
 celda. **28 de las 314 comunas marcan una razón de exactamente 1,000**, y no porque
 haya paridad perfecta: es que ambas medianas caen en la misma cifra redonda, casi
-siempre $500.000. Pencahue, el caso que citamos arriba como "paridad perfecta", es
+siempre $500.000. Pencahue, el caso que se cita arriba como "paridad perfecta", es
 exactamente eso. Conviene decirlo antes de que lo pregunten.
 
 Casos extremos que ilustran el punto:
@@ -172,7 +172,7 @@ resultado principal del módulo y no depende de ordenar comunas una por una.
 
 > Una versión anterior fijaba un umbral de 0,50 bajo el cual "no se publicaría" el índice
 > ajustado. Era un número elegido a mano, y que el resultado lo superara no demostraba nada.
-> Lo eliminamos. Con los errores estándar corregidos por conglomerado la fiabilidad quedó
+> Se eliminó. Con los errores estándar corregidos por conglomerado la fiabilidad quedó
 > además **por debajo** de ese umbral, lo que ilustra bien por qué un umbral inventado no
 > sirve como criterio.
 
@@ -184,8 +184,8 @@ Dos advertencias más sobre esa tabla, para no leerla mejor de lo que es:
    menos que el índice crudo, pero no cero.
 2. **La fiabilidad del ajustado es además optimista.** Se calcula con el error del IAEM,
    pero los controles también tienen error y ese error entra al residuo. La cifra real es
-   menor. No la corregimos porque estimarla bien exigiría réplicas del diseño muestral que
-   CASEN no publica, y preferimos declarar el sesgo antes que inventar una corrección.
+   menor. No se corrige porque estimarla bien exigiría réplicas del diseño muestral que
+   CASEN no publica, y se prefiere declarar el sesgo antes que inventar una corrección.
 
 ### Coincidencia con el comparador, y qué parte de ella es trivial
 
@@ -211,7 +211,7 @@ nunca vio es la parte no trivial: sigue siendo alta, y es la cifra defendible.
 
 ### Cuánto depende esto de haber elegido una regresión lineal
 
-Un ajuste por regresión es una decisión, no un dato. Lo probamos contra una especificación
+Un ajuste por regresión es una decisión, no un dato. Se probó contra una especificación
 cuadrática y un bosque aleatorio, con predicciones **fuera de muestra**:
 
 | Forma funcional | R² fuera de muestra |
@@ -250,11 +250,11 @@ lo dice explícitamente: *"no se recomienda realizar estimaciones a nivel provin
 comunal"*. Sin embargo, entrega el factor de expansión comunal (`expc`) para quien lo
 necesite.
 
-Nuestra postura, documentada en el código:
+La postura adoptada, documentada en el código:
 
-1. Usamos `expc`, pero calculamos el tamaño muestral real de cada comuna.
-2. **Descartamos las comunas con menos de 100 personas encuestadas** — 21 de 335.
-3. Reportamos el `n_muestra` de cada comuna en el CSV de salida, para que cualquiera
+1. Se usa `expc`, pero se calcula el tamaño muestral real de cada comuna.
+2. **Se descartan las comunas con menos de 100 personas encuestadas** — 21 de 335.
+3. Se reporta el `n_muestra` de cada comuna en el CSV de salida, para que cualquiera
    pueda juzgar la solidez de cada estimación.
 
 La cobertura de CASEN es de 335 comunas: excluye 10 "áreas especiales" definidas por el
@@ -324,7 +324,7 @@ su lugar, cada comuna se clasifica por lo que su intervalo permite afirmar:
 | **No distinguible de la mediana** | **149** | **47%** |
 | Sobre la mediana nacional | 89 | 28% |
 
-La categoría más grande es la que dice que no lo sabemos, y eso es un resultado, no una
+La categoría más grande es la que dice que no se sabe, y eso es un resultado, no una
 falla del método: **solo en 165 de 314 comunas (53%) se puede afirmar algo.**
 
 **El efecto de conglomerado ya está aplicado.** CASEN entrevista varias viviendas por
@@ -358,7 +358,7 @@ precariedad, y el índice no puede distinguir entre ambas. Se conserva como vari
 
 El coeficiente de silueta favorecía k=2, pero esa partición solo reproduce el ranking
 alto/bajo que el índice ya entrega. Para que las tipologías aportaran información nueva
-exigimos k ≥ 3 y elegimos el mejor de ese rango: **k = 4**.
+se exigió k ≥ 3 y se eligió el mejor de ese rango: **k = 4**.
 
 **Advertencia sobre la fuerza de estos grupos.** La silueta de k=4 es **0,278**, y la
 del mejor k posible (k=2) es 0,346. Bajo 0,5 la estructura se considera débil y bajo
@@ -407,14 +407,14 @@ intervalo de confianza antes de citar la cifra.
 
 ## Modelo predictivo: ¿quién es ella, o dónde vive?
 
-El índice es descriptivo. Para responder una pregunta causal entrenamos un modelo
+El índice es descriptivo. Para responder una pregunta causal se entrenó un modelo
 supervisado sobre **75.331 mujeres de 15 a 64 años**.
 
 - **Target:** participa de la fuerza de trabajo (ocupada o desocupada)
 - **Split:** 75/25 estratificado + validación cruzada 5-fold
 - **Modelos:** regresión logística (baseline) vs. Gradient Boosting
 
-### La trampa que evitamos
+### La trampa que se evita
 
 **El IAEM no puede ser predictor de la participación laboral individual.** El índice se
 construye agregando la participación de las mujeres de esa comuna: usarlo para predecir
@@ -431,9 +431,9 @@ fuerza económica local sin contener información sobre el resultado de las muje
 | **M2** | **+ territorio exógeno** ← *reportado* | **0,8053** | **0,8008 ± 0,0027** |
 | M3 | + IAEM ← *con fuga, a propósito* | 0,8056 | 0,8014 ± 0,0023 |
 
-### Un resultado que contradijo nuestra hipótesis
+### Un resultado que contradijo la hipótesis
 
-Esperábamos que M3 inflara la métrica de forma evidente. **No lo hizo:** M3 − M2 = **+0,0003
+Se esperaba que M3 inflara la métrica de forma evidente. **No lo hizo:** M3 − M2 = **+0,0003
 AUC**. La precaución metodológica sigue siendo correcta, pero el efecto empírico resultó
 nulo — y eso revela algo más importante que la fuga misma.
 
@@ -483,8 +483,8 @@ mía, ¿hay algunas a las que les va mejor, y en qué exactamente?**
 
 ### La decisión de diseño que evita la circularidad
 
-Si definiéramos la similitud con las mismas variables que después comparamos, el ejercicio
-sería circular. Por eso separamos los dos espacios:
+Si se definiera la similitud con las mismas variables que después se comparan, el ejercicio
+sería circular. Por eso se separan los dos espacios:
 
 | Espacio | Variables | Rol |
 |---|---|---|
@@ -690,7 +690,7 @@ entre versiones, así que `01_tabla_maestra.py` prueba varias alternativas
 1. **El filtro de muestra cuenta a todos, no a las mujeres.** `MIN_MUESTRA = 100` mira la
    muestra completa de la comuna, pero el índice se calcula solo sobre mujeres. La comuna
    con menos tiene **32 mujeres de 15 a 64** (San Rosendo, con 117 encuestados en total), y
-   **146 de las 314 comunas tienen menos de 100**. No las excluimos —subir el umbral a 100
+   **146 de las 314 comunas tienen menos de 100**. No se excluyen —subir el umbral a 100
    mujeres dejaría fuera casi la mitad del país— pero su error estándar es grande y quedan
    marcadas como poco precisas. Las 10 estimaciones menos precisas son casi todas de este
    grupo.
@@ -735,7 +735,7 @@ entre versiones, así que `01_tabla_maestra.py` prueba varias alternativas
 
 - Comparar con CASEN 2017 y 2022 para medir hacia dónde se movió cada comuna.
 - Implementar SAE (*Small Area Estimation*), la metodología que el propio Ministerio usa
-  para publicar pobreza comunal, y contrastar con nuestras estimaciones directas.
+  para publicar pobreza comunal, y contrastar con las estimaciones directas.
 - Mapa coroplético con el GeoJSON de comunas de la BCN.
 - Cruzar con gasto municipal (SINIM) o con la oferta de salas cuna, que es una de las
   restricciones más citadas para la participación laboral femenina.

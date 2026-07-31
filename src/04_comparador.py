@@ -13,11 +13,11 @@ parecidas a la mia, hay algunas a las que les va mejor? En que exactamente?
 
 Como se define "comuna par"
 ---------------------------
-Aqui esta la decision central del diseno. Si definieramos la similitud con
-las mismas variables que despues comparamos, el ejercicio seria circular: un
+Aqui esta la decision central del diseno. Si se definiera la similitud con
+las mismas variables que despues se comparan, el ejercicio seria circular: un
 par "que lo hace mejor" seria simplemente un punto un poco distinto.
 
-Por eso separamos los dos espacios:
+Por eso se separan los dos espacios:
 
   SIMILITUD  -> condiciones estructurales de la comuna, medidas sobre el
                 mercado laboral MASCULINO y el tamano poblacional. Son cosas
@@ -55,7 +55,7 @@ ESTRUCTURALES = [
     "log_poblacion",          # escala: una comuna rural no se compara con una capital
 ]
 
-# Resultados: lo que efectivamente comparamos entre pares.
+# Resultados: lo que efectivamente se comparan entre pares.
 RESULTADOS = {
     "participacion_fem":  "Participacion laboral femenina",
     "ingreso_propio_fem": "Mujeres con ingreso propio",
@@ -84,7 +84,7 @@ def encontrar_pares(d: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
     # N_PARES + 1 porque el vecino mas cercano de una comuna es ella misma.
     nn = NearestNeighbors(n_neighbors=N_PARES + 1).fit(X)
     _, indices = nn.kneighbors(X)
-    vecinos = indices[:, 1:]  # descartamos la propia comuna
+    vecinos = indices[:, 1:]  # se descartan la propia comuna
 
     filas = []
     for i, fila in d.iterrows():
