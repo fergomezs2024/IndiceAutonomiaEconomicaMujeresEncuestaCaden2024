@@ -20,7 +20,27 @@ Se construyó un **índice comunal de autonomía económica femenina** para 314 
 - **Hallazgo 3 — Qué mide de verdad:** ~**⅔** de lo que ordena el índice es el desarrollo de la comuna, no la autonomía femenina. Por eso se construyó una versión **ajustada** que lo corrige.
 - **Lo honesto:** el índice **separa los extremos, no ordena el medio**. Es una estimación indicativa, no oficial.
 
-> 📄 Informe completo y detallado: **[INFORME.md](INFORME.md)** · Panel interactivo: `output/dashboard.html` · Documentación técnica: `revision/documentacion.html`
+> 📄 Informe completo y detallado: **[INFORME.md](INFORME.md)** · Documentación técnica: `revision/documentacion.html`
+
+---
+
+## 🚀 App interactiva (Streamlit)
+
+**URL pública:** _(pendiente de desplegar — ver [Publicar la app](#publicar-la-app-en-streamlit-cloud))_
+
+Un **laboratorio interactivo** que no muestra resultados congelados: **recalcula el índice, la paradoja, la incertidumbre, el ajuste por desarrollo, las tipologías y el comparador en vivo** según los controles. Además permite **subir otra tabla comunal** (mismo formato) para reanalizar.
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+| Requisito mínimo de la actividad | En la app |
+|---|---|
+| Visualizaciones (≥3) | **5** gráficos Plotly interactivos |
+| Interactividad (≥2) | **9** controles: subir CSV, umbral de muestra, 3 pesos, `k`, región, comuna, vista |
+| Indicadores / KPIs (≥3) | **8** métricas (`st.metric`) |
+| Explicación no técnica | sección *"El hallazgo, en simple"* |
 
 ---
 
@@ -268,12 +288,24 @@ Todo el análisis se reproduce con **< 1 MB** de datos ya procesados:
 
 El cuaderno recalcula en vivo el índice, el PCA, la paradoja y el K-means (solo el modelo se muestra ya entrenado, porque requiere el archivo crudo).
 
+### Publicar la app en Streamlit Cloud
+
+1. El repositorio ya está en GitHub.
+2. Entra a [share.streamlit.io](https://share.streamlit.io) e inicia sesión con la cuenta de GitHub.
+3. **New app** → elige este repositorio, rama `main`, archivo principal `app.py`.
+4. **Deploy.** Streamlit instala `requirements.txt` solo y publica una **URL pública**.
+5. Pega esa URL arriba, en la sección *App interactiva*.
+
+La app solo lee los CSV livianos del repo (`data/processed/`, `output/`), así que **no necesita el archivo de 1,5 GB** para funcionar en la nube.
+
 ---
 
 ## 7. Estructura del repositorio
 
 ```
 indice-autonomia/
+├── app.py                    # 🚀 app interactiva (Streamlit)
+├── analisis.py               # lógica de cálculo que recalcula todo en vivo
 ├── src/                      # el pipeline (00 → 07 + dashboard + utils)
 ├── notebooks/
 │   ├── 00_cuaderno_didactico.ipynb   # enseña el método paso a paso
@@ -307,7 +339,14 @@ Resumen (detalle completo en **[INFORME.md](INFORME.md)**):
 
 ---
 
-## Fuentes
+## Dataset, licencia y fuentes
 
-- **CASEN 2024** — Observatorio Social, Ministerio de Desarrollo Social y Familia (base publicada en enero de 2026).
-- **Censo 2024** — Instituto Nacional de Estadísticas (base publicada en diciembre de 2025).
+- **CASEN 2024** — Encuesta de Caracterización Socioeconómica Nacional. Observatorio Social, Ministerio de Desarrollo Social y Familia. **Microdatos de uso público** (base publicada en enero de 2026), disponibles **con cita obligatoria de la fuente** según las condiciones de uso del Observatorio Social. Volumen: **218.367 personas → 314 comunas** — suficiente para estimaciones comunales indicativas.
+  - Portal y condiciones de uso: <https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2024>
+- **Censo 2024** — Instituto Nacional de Estadísticas (base publicada en diciembre de 2025): <https://censo2024.ine.gob.cl/>
+
+## Integrantes
+
+- _(agregar nombres del equipo)_
+
+Proyecto final · **Samsung Innovation Campus Chile 2026 — Cohort 2** · Curso de Código y Programación.
