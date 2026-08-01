@@ -26,7 +26,7 @@ Se construyó un **índice comunal de autonomía económica femenina** para 314 
 
 ## 🚀 App interactiva (Streamlit)
 
-**URL pública:** _(pendiente de desplegar — ver [Publicar la app](#publicar-la-app-en-streamlit-cloud))_
+**🔗 URL pública:** **<https://indiceautonomiaeconomicamujeresencuestacaden2024-fwkvnmsdt7syq.streamlit.app>**
 
 Un **laboratorio interactivo** que no muestra resultados congelados: **recalcula el índice, la paradoja, la incertidumbre, el ajuste por desarrollo, las tipologías y el comparador en vivo** según los controles. Además permite **subir otra tabla comunal** (mismo formato) para reanalizar.
 
