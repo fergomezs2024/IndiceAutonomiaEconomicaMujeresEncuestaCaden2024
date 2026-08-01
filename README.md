@@ -347,6 +347,6 @@ Resumen (detalle completo en **[INFORME.md](INFORME.md)**):
 
 ## Integrantes
 
-- _(agregar nombres del equipo)_
+- **Fernando Gómez**
 
 Proyecto final · **Samsung Innovation Campus Chile 2026 — Cohort 2** · Curso de Código y Programación.
